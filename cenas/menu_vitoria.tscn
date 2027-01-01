@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ccojqowjb5bes"]
+
+[ext_resource type="Texture2D" uid="uid://r7kuudgpb28c" path="res://Sprites/backgroundMenu.jpg" id="1_2316l"]
+[ext_resource type="Script" uid="uid://drd3658l7dlp" path="res://cenas/menu_vitoria.gd" id="1_p4wtn"]
+[ext_resource type="FontFile" uid="uid://bfu5oke7v8p7l" path="res://fonts/atari-classic-font/AtariClassic-gry3.ttf" id="2_p4wtn"]
+
+[node name="menu_vitoria" type="Node2D" unique_id=1737282261]
+script = ExtResource("1_p4wtn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1043331959]
+z_index = -1
+position = Vector2(129, 129)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("1_2316l")
+
+[node name="Label" type="Label" parent="." unique_id=122451409]
+offset_left = 81.0
+offset_top = 65.0
+offset_right = 209.0
+offset_bottom = 119.0
+theme_override_fonts/font = ExtResource("2_p4wtn")
+text = "Parabéns"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=693251897]
+offset_left = 57.0
+offset_top = 91.0
+offset_right = 233.0
+offset_bottom = 138.0
+theme_override_fonts/font = ExtResource("2_p4wtn")
+theme_override_font_sizes/font_size = 10
+text = "VocÊ venceu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="botaoReiniciar" type="Button" parent="." unique_id=712101133]
+offset_left = 93.0
+offset_top = 139.0
+offset_right = 200.0
+offset_bottom = 159.0
+theme_override_fonts/font = ExtResource("2_p4wtn")
+theme_override_font_sizes/font_size = 10
+text = "REINICIAR"
+
+[node name="botaoMenu" type="Button" parent="." unique_id=577623728]
+offset_left = 93.0
+offset_top = 163.0
+offset_right = 200.0
+offset_bottom = 183.0
+theme_override_fonts/font = ExtResource("2_p4wtn")
+theme_override_font_sizes/font_size = 10
+text = "MENU"
+
+[connection signal="pressed" from="botaoReiniciar" to="." method="_on_botao_reiniciar_pressed"]
+[connection signal="pressed" from="botaoMenu" to="." method="_on_botao_menu_pressed"]

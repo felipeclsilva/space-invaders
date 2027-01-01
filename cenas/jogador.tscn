@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://iq8qjlfnf7xr"]
+
+[ext_resource type="Script" uid="uid://dhr33libcovon" path="res://cenas/jogador.gd" id="1_06a7y"]
+[ext_resource type="Texture2D" uid="uid://dokgbt4c772bp" path="res://Sprites/jugador.png" id="2_w41yl"]
+[ext_resource type="AudioStream" uid="uid://qdby8jmtuc7v" path="res://sfx/shoot.wav" id="3_w41yl"]
+[ext_resource type="AudioStream" uid="uid://c0hda8ka286mm" path="res://sfx/explosion.wav" id="4_tyx0c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b30p5"]
+size = Vector2(16, 6)
+
+[sub_resource type="Animation" id="Animation_06a7y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_w41yl"]
+resource_name = "destruido"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"eleminado"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_tyx0c"]
+resource_name = "vivo"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ufweb"]
+_data = {
+&"RESET": SubResource("Animation_06a7y"),
+&"destruido": SubResource("Animation_w41yl"),
+&"vivo": SubResource("Animation_tyx0c")
+}
+
+[node name="Jogador" type="CharacterBody2D" unique_id=2112839170 groups=["tanque"]]
+script = ExtResource("1_06a7y")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=669469676]
+texture = ExtResource("2_w41yl")
+hframes = 2
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1700584973]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_b30p5")
+
+[node name="pontoDoLaser" type="Marker2D" parent="." unique_id=115290234]
+position = Vector2(0, -4)
+
+[node name="timerDisparo" type="Timer" parent="." unique_id=358253813 groups=["tanque"]]
+wait_time = 0.4
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1646453845]
+libraries/ = SubResource("AnimationLibrary_ufweb")
+autoplay = &"vivo"
+
+[node name="AudioShoot" type="AudioStreamPlayer" parent="." unique_id=1779386800]
+stream = ExtResource("3_w41yl")
+
+[node name="AudioDestruido" type="AudioStreamPlayer" parent="." unique_id=1613841805]
+stream = ExtResource("4_tyx0c")
+
+[connection signal="timeout" from="timerDisparo" to="." method="_on_timer_disparo_timeout"]

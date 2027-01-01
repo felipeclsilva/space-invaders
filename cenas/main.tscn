@@ -1,0 +1,291 @@
+[gd_scene format=3 uid="uid://bt2tm5itxnt7v"]
+
+[ext_resource type="Script" uid="uid://cf5wmuh0flwpy" path="res://cenas/main.gd" id="1_b30p5"]
+[ext_resource type="PackedScene" uid="uid://iq8qjlfnf7xr" path="res://cenas/jogador.tscn" id="1_t4ukd"]
+[ext_resource type="PackedScene" uid="uid://bjcpqajfg4cmi" path="res://cenas/group_aliens.tscn" id="3_b30p5"]
+[ext_resource type="FontFile" uid="uid://bfu5oke7v8p7l" path="res://fonts/atari-classic-font/AtariClassic-gry3.ttf" id="4_5wwvk"]
+[ext_resource type="PackedScene" uid="uid://osd64xfvjm1c" path="res://cenas/bloco.tscn" id="5_5wwvk"]
+[ext_resource type="Script" uid="uid://bgtueptm6utst" path="res://cenas/chao.gd" id="6_bhvw8"]
+[ext_resource type="Script" uid="uid://d06ltiii7eybb" path="res://cenas/area_game_over.gd" id="7_l8342"]
+[ext_resource type="Texture2D" uid="uid://r7kuudgpb28c" path="res://Sprites/backgroundMenu.jpg" id="8_v1d1r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d7168"]
+size = Vector2(254, 20)
+
+[node name="main" type="Node" unique_id=877320351]
+script = ExtResource("1_b30p5")
+
+[node name="Jogador" parent="." unique_id=2112839170 instance=ExtResource("1_t4ukd")]
+position = Vector2(128, 248)
+
+[node name="GroupAliens" parent="." unique_id=34545699 instance=ExtResource("3_b30p5")]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1910182406]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 5.0
+offset_bottom = 55.0
+grow_horizontal = 2
+
+[node name="TituloPontos" type="Label" parent="VBoxContainer" unique_id=362316888]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_5wwvk")
+theme_override_font_sizes/font_size = 11
+text = "Pontos:"
+horizontal_alignment = 1
+
+[node name="LabelPontos" type="Label" parent="VBoxContainer" unique_id=134233534]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_5wwvk")
+theme_override_font_sizes/font_size = 11
+text = "0"
+horizontal_alignment = 1
+
+[node name="Chao" type="Node" parent="." unique_id=1359768479]
+script = ExtResource("6_bhvw8")
+
+[node name="Bases" type="Node" parent="." unique_id=1525748591]
+
+[node name="Base" type="Node2D" parent="Bases" unique_id=908687180]
+
+[node name="bloco" parent="Bases/Base" unique_id=1169197091 instance=ExtResource("5_5wwvk")]
+position = Vector2(58, 220)
+
+[node name="bloco2" parent="Bases/Base" unique_id=104503724 instance=ExtResource("5_5wwvk")]
+position = Vector2(56, 224)
+
+[node name="bloco3" parent="Bases/Base" unique_id=1505623160 instance=ExtResource("5_5wwvk")]
+position = Vector2(56, 228)
+
+[node name="bloco4" parent="Bases/Base" unique_id=29619794 instance=ExtResource("5_5wwvk")]
+position = Vector2(70, 220)
+
+[node name="bloco5" parent="Bases/Base" unique_id=189041058 instance=ExtResource("5_5wwvk")]
+position = Vector2(66, 220)
+
+[node name="bloco6" parent="Bases/Base" unique_id=73531499 instance=ExtResource("5_5wwvk")]
+position = Vector2(62, 220)
+
+[node name="bloco7" parent="Bases/Base" unique_id=2145026297 instance=ExtResource("5_5wwvk")]
+position = Vector2(68, 216)
+
+[node name="bloco8" parent="Bases/Base" unique_id=657678870 instance=ExtResource("5_5wwvk")]
+position = Vector2(64, 216)
+
+[node name="bloco9" parent="Bases/Base" unique_id=1855720694 instance=ExtResource("5_5wwvk")]
+position = Vector2(60, 216)
+
+[node name="bloco10" parent="Bases/Base" unique_id=1712349989 instance=ExtResource("5_5wwvk")]
+position = Vector2(72, 228)
+
+[node name="bloco11" parent="Bases/Base" unique_id=1988850020 instance=ExtResource("5_5wwvk")]
+position = Vector2(72, 224)
+
+[node name="Base2" type="Node2D" parent="Bases" unique_id=146420106]
+
+[node name="bloco" parent="Bases/Base2" unique_id=998796161 instance=ExtResource("5_5wwvk")]
+position = Vector2(186, 220)
+
+[node name="bloco2" parent="Bases/Base2" unique_id=503683703 instance=ExtResource("5_5wwvk")]
+position = Vector2(184, 224)
+
+[node name="bloco3" parent="Bases/Base2" unique_id=1486321653 instance=ExtResource("5_5wwvk")]
+position = Vector2(184, 228)
+
+[node name="bloco4" parent="Bases/Base2" unique_id=1819964705 instance=ExtResource("5_5wwvk")]
+position = Vector2(198, 220)
+
+[node name="bloco5" parent="Bases/Base2" unique_id=1762507717 instance=ExtResource("5_5wwvk")]
+position = Vector2(194, 220)
+
+[node name="bloco6" parent="Bases/Base2" unique_id=604818673 instance=ExtResource("5_5wwvk")]
+position = Vector2(190, 220)
+
+[node name="bloco7" parent="Bases/Base2" unique_id=350432118 instance=ExtResource("5_5wwvk")]
+position = Vector2(196, 216)
+
+[node name="bloco8" parent="Bases/Base2" unique_id=1161222343 instance=ExtResource("5_5wwvk")]
+position = Vector2(192, 216)
+
+[node name="bloco9" parent="Bases/Base2" unique_id=1811485878 instance=ExtResource("5_5wwvk")]
+position = Vector2(188, 216)
+
+[node name="bloco10" parent="Bases/Base2" unique_id=2086847070 instance=ExtResource("5_5wwvk")]
+position = Vector2(200, 228)
+
+[node name="bloco11" parent="Bases/Base2" unique_id=295613296 instance=ExtResource("5_5wwvk")]
+position = Vector2(200, 224)
+
+[node name="Base3" type="Node2D" parent="Bases" unique_id=349017069]
+
+[node name="bloco" parent="Bases/Base3" unique_id=576768319 instance=ExtResource("5_5wwvk")]
+position = Vector2(18, 220)
+
+[node name="bloco2" parent="Bases/Base3" unique_id=185834866 instance=ExtResource("5_5wwvk")]
+position = Vector2(16, 224)
+
+[node name="bloco3" parent="Bases/Base3" unique_id=1809727600 instance=ExtResource("5_5wwvk")]
+position = Vector2(16, 228)
+
+[node name="bloco4" parent="Bases/Base3" unique_id=1559001426 instance=ExtResource("5_5wwvk")]
+position = Vector2(30, 220)
+
+[node name="bloco5" parent="Bases/Base3" unique_id=1564525880 instance=ExtResource("5_5wwvk")]
+position = Vector2(26, 220)
+
+[node name="bloco6" parent="Bases/Base3" unique_id=210653533 instance=ExtResource("5_5wwvk")]
+position = Vector2(22, 220)
+
+[node name="bloco7" parent="Bases/Base3" unique_id=798384781 instance=ExtResource("5_5wwvk")]
+position = Vector2(28, 216)
+
+[node name="bloco8" parent="Bases/Base3" unique_id=1786846 instance=ExtResource("5_5wwvk")]
+position = Vector2(24, 216)
+
+[node name="bloco9" parent="Bases/Base3" unique_id=1286259179 instance=ExtResource("5_5wwvk")]
+position = Vector2(20, 216)
+
+[node name="bloco10" parent="Bases/Base3" unique_id=1066812054 instance=ExtResource("5_5wwvk")]
+position = Vector2(32, 228)
+
+[node name="bloco11" parent="Bases/Base3" unique_id=1474522690 instance=ExtResource("5_5wwvk")]
+position = Vector2(32, 224)
+
+[node name="Base4" type="Node2D" parent="Bases" unique_id=1331611203]
+
+[node name="bloco" parent="Bases/Base4" unique_id=1666732605 instance=ExtResource("5_5wwvk")]
+position = Vector2(226, 220)
+
+[node name="bloco2" parent="Bases/Base4" unique_id=1748533235 instance=ExtResource("5_5wwvk")]
+position = Vector2(224, 224)
+
+[node name="bloco3" parent="Bases/Base4" unique_id=1399441093 instance=ExtResource("5_5wwvk")]
+position = Vector2(224, 228)
+
+[node name="bloco4" parent="Bases/Base4" unique_id=28132009 instance=ExtResource("5_5wwvk")]
+position = Vector2(238, 220)
+
+[node name="bloco5" parent="Bases/Base4" unique_id=74081900 instance=ExtResource("5_5wwvk")]
+position = Vector2(234, 220)
+
+[node name="bloco6" parent="Bases/Base4" unique_id=1207099372 instance=ExtResource("5_5wwvk")]
+position = Vector2(230, 220)
+
+[node name="bloco7" parent="Bases/Base4" unique_id=1952201967 instance=ExtResource("5_5wwvk")]
+position = Vector2(236, 216)
+
+[node name="bloco8" parent="Bases/Base4" unique_id=1871085665 instance=ExtResource("5_5wwvk")]
+position = Vector2(232, 216)
+
+[node name="bloco9" parent="Bases/Base4" unique_id=2138158545 instance=ExtResource("5_5wwvk")]
+position = Vector2(228, 216)
+
+[node name="bloco10" parent="Bases/Base4" unique_id=254781941 instance=ExtResource("5_5wwvk")]
+position = Vector2(240, 228)
+
+[node name="bloco11" parent="Bases/Base4" unique_id=1439382782 instance=ExtResource("5_5wwvk")]
+position = Vector2(240, 224)
+
+[node name="Base5" type="Node2D" parent="Bases" unique_id=1375556875]
+
+[node name="bloco" parent="Bases/Base5" unique_id=178842560 instance=ExtResource("5_5wwvk")]
+position = Vector2(98, 220)
+
+[node name="bloco2" parent="Bases/Base5" unique_id=1229270965 instance=ExtResource("5_5wwvk")]
+position = Vector2(96, 224)
+
+[node name="bloco3" parent="Bases/Base5" unique_id=449383872 instance=ExtResource("5_5wwvk")]
+position = Vector2(96, 228)
+
+[node name="bloco4" parent="Bases/Base5" unique_id=2144486104 instance=ExtResource("5_5wwvk")]
+position = Vector2(110, 220)
+
+[node name="bloco5" parent="Bases/Base5" unique_id=1805475798 instance=ExtResource("5_5wwvk")]
+position = Vector2(106, 220)
+
+[node name="bloco6" parent="Bases/Base5" unique_id=747362786 instance=ExtResource("5_5wwvk")]
+position = Vector2(102, 220)
+
+[node name="bloco7" parent="Bases/Base5" unique_id=1912219403 instance=ExtResource("5_5wwvk")]
+position = Vector2(108, 216)
+
+[node name="bloco8" parent="Bases/Base5" unique_id=273716310 instance=ExtResource("5_5wwvk")]
+position = Vector2(104, 216)
+
+[node name="bloco9" parent="Bases/Base5" unique_id=270191132 instance=ExtResource("5_5wwvk")]
+position = Vector2(100, 216)
+
+[node name="bloco10" parent="Bases/Base5" unique_id=1656311377 instance=ExtResource("5_5wwvk")]
+position = Vector2(112, 228)
+
+[node name="bloco11" parent="Bases/Base5" unique_id=2047381800 instance=ExtResource("5_5wwvk")]
+position = Vector2(112, 224)
+
+[node name="Base6" type="Node2D" parent="Bases" unique_id=2103298485]
+
+[node name="bloco" parent="Bases/Base6" unique_id=978134279 instance=ExtResource("5_5wwvk")]
+position = Vector2(146, 220)
+
+[node name="bloco2" parent="Bases/Base6" unique_id=190591802 instance=ExtResource("5_5wwvk")]
+position = Vector2(144, 224)
+
+[node name="bloco3" parent="Bases/Base6" unique_id=1304845524 instance=ExtResource("5_5wwvk")]
+position = Vector2(144, 228)
+
+[node name="bloco4" parent="Bases/Base6" unique_id=646459715 instance=ExtResource("5_5wwvk")]
+position = Vector2(158, 220)
+
+[node name="bloco5" parent="Bases/Base6" unique_id=1160693148 instance=ExtResource("5_5wwvk")]
+position = Vector2(154, 220)
+
+[node name="bloco6" parent="Bases/Base6" unique_id=212936240 instance=ExtResource("5_5wwvk")]
+position = Vector2(150, 220)
+
+[node name="bloco7" parent="Bases/Base6" unique_id=1290505248 instance=ExtResource("5_5wwvk")]
+position = Vector2(156, 216)
+
+[node name="bloco8" parent="Bases/Base6" unique_id=824671877 instance=ExtResource("5_5wwvk")]
+position = Vector2(152, 216)
+
+[node name="bloco9" parent="Bases/Base6" unique_id=1017429655 instance=ExtResource("5_5wwvk")]
+position = Vector2(148, 216)
+
+[node name="bloco10" parent="Bases/Base6" unique_id=228018155 instance=ExtResource("5_5wwvk")]
+position = Vector2(160, 228)
+
+[node name="bloco11" parent="Bases/Base6" unique_id=465794048 instance=ExtResource("5_5wwvk")]
+position = Vector2(160, 224)
+
+[node name="AreaGameOver" type="Area2D" parent="." unique_id=554905838]
+position = Vector2(108, 363)
+script = ExtResource("7_l8342")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaGameOver" unique_id=209607628]
+position = Vector2(19, -86)
+shape = SubResource("RectangleShape2D_d7168")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1647214738]
+z_index = -1
+position = Vector2(129, 129)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("8_v1d1r")
+
+[node name="TimerLuckyBlock" type="Timer" parent="." unique_id=904293167]
+wait_time = 7.0
+autostart = true
+
+[node name="CamadaHUD" type="CanvasLayer" parent="." unique_id=1152054731]
+
+[node name="IconeEfeito" type="TextureRect" parent="CamadaHUD" unique_id=722516114]
+visible = false
+offset_left = 224.0
+offset_top = 8.0
+offset_right = 246.0
+offset_bottom = 30.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="area_entered" from="AreaGameOver" to="AreaGameOver" method="_on_area_entered"]
+[connection signal="timeout" from="TimerLuckyBlock" to="." method="_on_timer_lucky_block_timeout"]

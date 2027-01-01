@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bjcpqajfg4cmi"]
+
+[ext_resource type="Script" uid="uid://coq0pb002aaqt" path="res://cenas/group_aliens.gd" id="1_r6gns"]
+
+[node name="groupAliens" type="Node" unique_id=34545699]
+script = ExtResource("1_r6gns")
+
+[node name="TimerDescida" type="Timer" parent="." unique_id=2085386999]
+wait_time = 3.0
+autostart = true
+
+[node name="TimerDisparar" type="Timer" parent="." unique_id=1673680479]
+wait_time = 3.0
+autostart = true
+
+[node name="TimerBonus" type="Timer" parent="." unique_id=82262800]
+
+[connection signal="timeout" from="TimerDescida" to="." method="_on_timer_descida_timeout"]
+[connection signal="timeout" from="TimerDisparar" to="." method="_on_timer_disparar_timeout"]
+[connection signal="timeout" from="TimerBonus" to="." method="_on_timer_bonus_timeout"]

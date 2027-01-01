@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dfkglc74lamqn"]
+
+[ext_resource type="Texture2D" uid="uid://bdpno0fkojp4t" path="res://Sprites/disparoEnemigo.png" id="1_ftdar"]
+[ext_resource type="Script" uid="uid://dagjwhor4i0q" path="res://cenas/missil.gd" id="1_gxv3c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kghbt"]
+size = Vector2(3, 7)
+
+[node name="Missil" type="Area2D" unique_id=1415289095 groups=["misseis"]]
+script = ExtResource("1_gxv3c")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2061499108]
+texture = ExtResource("1_ftdar")
+hframes = 2
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=917746090]
+shape = SubResource("RectangleShape2D_kghbt")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

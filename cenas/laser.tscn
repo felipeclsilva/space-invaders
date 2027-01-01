@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c3fd2ljiemscp"]
+
+[ext_resource type="Script" uid="uid://dvdjmsrw35wag" path="res://cenas/laser.gd" id="1_8qx5b"]
+[ext_resource type="Texture2D" uid="uid://bkepgxvrqyasy" path="res://Sprites/disparoJugador.png" id="2_fomo3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j8o4j"]
+size = Vector2(1, 7)
+
+[node name="Area2D" type="Area2D" unique_id=1427073207]
+position = Vector2(60, 85)
+script = ExtResource("1_8qx5b")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=269910486]
+position = Vector2(0, -3.5)
+texture = ExtResource("2_fomo3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1772779318]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_j8o4j")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dr5ui3boq5act"]
+
+[ext_resource type="Script" uid="uid://buuwsmedsyikq" path="res://cenas/lucky_block.gd" id="1_evtri"]
+[ext_resource type="Texture2D" uid="uid://bhte22nnd1tp7" path="res://Sprites/bloque.png" id="2_yqcgn"]
+[ext_resource type="FontFile" uid="uid://bfu5oke7v8p7l" path="res://fonts/atari-classic-font/AtariClassic-gry3.ttf" id="3_8cwao"]
+[ext_resource type="AudioStream" uid="uid://4aftky24qdeg" path="res://sfx/luckyBlockColetado.wav" id="4_8cwao"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kghbt"]
+size = Vector2(22, 22)
+
+[node name="LuckyBlock" type="StaticBody2D" unique_id=852086346 groups=["lucky_blocks"]]
+script = ExtResource("1_evtri")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1761181133]
+z_index = -1
+shape = SubResource("RectangleShape2D_kghbt")
+
+[node name="Label" type="Label" parent="." unique_id=3821902]
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 6.0
+theme_override_fonts/font = ExtResource("3_8cwao")
+theme_override_font_sizes/font_size = 10
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="TimerExpirar" type="Timer" parent="." unique_id=1803368602]
+wait_time = 6.5
+one_shot = true
+autostart = true
+
+[node name="Blocos" type="Node2D" parent="." unique_id=919529787]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Blocos" unique_id=1298415513]
+position = Vector2(-9, -9)
+texture = ExtResource("2_yqcgn")
+hframes = 2
+
+[node name="Sprite2D1" type="Sprite2D" parent="Blocos" unique_id=1897024258]
+position = Vector2(0, -9)
+texture = ExtResource("2_yqcgn")
+hframes = 2
+
+[node name="Sprite2D2" type="Sprite2D" parent="Blocos" unique_id=1486772945]
+position = Vector2(0, 9)
+texture = ExtResource("2_yqcgn")
+hframes = 2
+
+[node name="Sprite2D3" type="Sprite2D" parent="Blocos" unique_id=371189404]
+position = Vector2(-9, 0)
+texture = ExtResource("2_yqcgn")
+hframes = 2
+
+[node name="Sprite2D4" type="Sprite2D" parent="Blocos" unique_id=813816456]
+position = Vector2(9, 0)
+texture = ExtResource("2_yqcgn")
+hframes = 2
+
+[node name="Sprite2D5" type="Sprite2D" parent="Blocos" unique_id=963493341]
+position = Vector2(9, 9)
+texture = ExtResource("2_yqcgn")
+hframes = 2
+
+[node name="Sprite2D6" type="Sprite2D" parent="Blocos" unique_id=2088272055]
+position = Vector2(-9, 9)
+texture = ExtResource("2_yqcgn")
+hframes = 2
+
+[node name="Sprite2D7" type="Sprite2D" parent="Blocos" unique_id=1095120323]
+position = Vector2(9, -9)
+texture = ExtResource("2_yqcgn")
+hframes = 2
+
+[node name="AudioColetado" type="AudioStreamPlayer" parent="." unique_id=1043913821]
+stream = ExtResource("4_8cwao")
+
+[connection signal="timeout" from="TimerExpirar" to="." method="_on_timer_expirar_timeout"]

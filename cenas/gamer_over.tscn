@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://6ts1kvkt6mrc"]
+
+[ext_resource type="Script" uid="uid://cpki1k6umvyqg" path="res://cenas/gamer_over.gd" id="1_gmqqr"]
+[ext_resource type="FontFile" uid="uid://bfu5oke7v8p7l" path="res://fonts/atari-classic-font/AtariClassic-gry3.ttf" id="1_rhl7c"]
+[ext_resource type="Texture2D" uid="uid://r7kuudgpb28c" path="res://Sprites/backgroundMenu.jpg" id="3_q36pd"]
+
+[node name="GamerOver" type="Node2D" unique_id=487505225]
+script = ExtResource("1_gmqqr")
+
+[node name="Label" type="Label" parent="." unique_id=1163449555]
+offset_left = 114.0
+offset_top = 72.0
+offset_right = 178.0
+offset_bottom = 126.0
+theme_override_fonts/font = ExtResource("1_rhl7c")
+text = "GAME
+OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="botaoReiniciar" type="Button" parent="." unique_id=909497585]
+offset_left = 93.0
+offset_top = 139.0
+offset_right = 200.0
+offset_bottom = 159.0
+theme_override_fonts/font = ExtResource("1_rhl7c")
+theme_override_font_sizes/font_size = 10
+text = "REINICIAR"
+
+[node name="botaoMenu" type="Button" parent="." unique_id=1629763750]
+offset_left = 93.0
+offset_top = 163.0
+offset_right = 200.0
+offset_bottom = 183.0
+theme_override_fonts/font = ExtResource("1_rhl7c")
+theme_override_font_sizes/font_size = 10
+text = "MENU"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1129380276]
+z_index = -1
+position = Vector2(129, 129)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_q36pd")
+
+[connection signal="pressed" from="botaoReiniciar" to="." method="_on_botao_reiniciar_pressed"]
+[connection signal="pressed" from="botaoMenu" to="." method="_on_botao_menu_pressed"]
